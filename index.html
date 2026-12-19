@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Sitwell is a private, in-browser posture coach. It uses your webcam to flag slouching, uneven shoulders and sitting too close. Nothing is uploaded." />
+    <title>Sitwell – private webcam posture coach</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#g)"/>
+          <circle cx="19" cy="9.5" r="3" fill="#fff"/>
+          <path d="M17 14.5c-3 1.5-4 4.5-3 7.5l1 3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark">Sitwell</span>
+        <span class="tag">posture coach</span>
+      </div>
+      <div class="privacy" title="Frames are processed on your device only">🔒 Your video stays in your browser. Nothing is uploaded.</div>
+    </header>
+
+    <main>
+      <section class="stagecol">
+        <div class="stage">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="fps"></div>
+          <div class="placeholder">
+            <h2>Sit well. Work better.</h2>
+            <ol>
+              <li><b>Start</b> the camera</li>
+              <li><b>Sit comfortably</b> and calibrate</li>
+              <li>Get a gentle nudge when you slip</li>
+            </ol>
+          </div>
+        </div>
+        <p id="message" role="status"></p>
+        <div class="buttons">
+          <button id="toggle" type="button" class="primary" aria-label="Start or stop the camera">Start camera</button>
+          <button id="calibrate" type="button" disabled aria-label="Calibrate: record your comfortable sitting posture as the baseline">Calibrate</button>
+          <button id="pause" type="button" disabled aria-label="Pause or resume posture checking">Pause</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div id="overall" data-state="idle">Start the camera to begin</div>
+
+        <div class="tabs" role="tablist" aria-label="Panels">
+          <button role="tab" data-tab="live" aria-selected="true">Live</button>
+          <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+          <button role="tab" data-tab="bench" aria-selected="false">Benchmark</button>
+          <button role="tab" data-tab="about" aria-selected="false">About</button>
+        </div>
+
+        <div class="tabpanels">
+          <section data-panel="live">
+            <div class="cards" aria-label="Status">
+              <div class="card" id="card-slouch" data-state="idle"><span class="name">Posture</span><span class="sub">Head &amp; neck</span><span class="val">–</span></div>
+              <div class="card" id="card-tilt" data-state="idle"><span class="name">Shoulders</span><span class="sub">Level</span><span class="val">–</span></div>
+              <div class="card" id="card-close" data-state="idle"><span class="name">Distance</span><span class="sub">From screen</span><span class="val">–</span></div>
+            </div>
+            <h3>This session</h3>
+            <div class="stats">
+              <div><span class="k">Good posture</span><span class="v" id="sum-good">0.0 min</span></div>
+              <div><span class="k">Warnings</span><span class="v" id="sum-warn">0.0 min</span></div>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="sum-bar"></i></div>
+            <p class="note">A simple self-check against your own calibration. Not medical advice.</p>
+          </section>
+
+          <section data-panel="settings" hidden>
+            <label>Shoulder tilt (degrees) <output id="o-tilt"></output>
+              <input id="s-tilt" type="range" min="2" max="15" step="1" /></label>
+            <label>Slouch (shoulder widths) <output id="o-drop"></output>
+              <input id="s-drop" type="range" min="0.05" max="0.4" step="0.01" /></label>
+            <label>Too close (ratio) <output id="o-close"></output>
+              <input id="s-close" type="range" min="1.05" max="1.4" step="0.01" /></label>
+            <label class="row"><input id="t-sound" type="checkbox" /> Sound</label>
+            <label class="row"><input id="t-notify" type="checkbox" /> Notifications</label>
+          </section>
+
+          <section data-panel="bench" hidden>
+            <p class="note">Measures speed on this device for 20 seconds. Start the camera first.</p>
+            <button id="bench" type="button" disabled aria-label="Run a 20 second benchmark">Benchmark (20 s)</button>
+            <div id="bench-panel" hidden>
+              <table id="bench-table"></table>
+              <p class="note">FPS counts processed video frames, so the camera's own frame rate limits it.</p>
+              <button id="bench-copy" type="button" aria-label="Copy benchmark results as Markdown">Copy results</button>
+            </div>
+          </section>
+
+          <section data-panel="about" hidden>
+            <h3>How it works</h3>
+            <ul class="about">
+              <li>Your webcam feed is analysed on your device by a small pose model (MediaPipe).</li>
+              <li>You calibrate once while sitting comfortably; that becomes your personal baseline.</li>
+              <li>Each frame is compared with it: shoulder tilt, head drop and shoulder width (closeness).</li>
+              <li>A problem must last 3 seconds before a warning, so brief movements don't nag you.</li>
+            </ul>
+            <p class="note">Not medical advice. Works best with your head and shoulders visible and good light.</p>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
