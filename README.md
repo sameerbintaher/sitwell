@@ -2,7 +2,7 @@
 
 Sitwell is a private, in-browser posture coach. It uses a normal front-facing webcam to flag slouching, uneven shoulders and sitting too close, compared with your own calibrated baseline. Video is processed on your device and never uploaded. It is a portfolio project that measures itself: it records labelled landmark clips, replays them offline and reports how well its simple rules work.
 
-- **Live demo:** TODO add link
+- **Live demo:** https://sitwell-983.netlify.app
 - **Demo video:** TODO add link
 
 ## The problem
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Results
 
-Source: `eval/results.md` (from `pnpm eval`) and `benchmark.md`. Nothing below is filled in until real data is pasted. TODO paste both.
+**Status: no real results yet.** I have not recorded evaluation clips or run the benchmark on my own devices, so no figures are published here. When I do, the numbers come only from `eval/results.md` (written by `pnpm eval`) and `benchmark.md` (the Benchmark tab's "Copy results"). Nothing is estimated or rounded up.
 
 **Headline** (TODO paste from `eval/results.md`)
 
@@ -63,9 +63,9 @@ Source: `eval/results.md` (from `pnpm eval`) and `benchmark.md`. Nothing below i
 
 ## What went wrong and what I changed
 
-- TODO
-- TODO
-- TODO
+- **Two detection loops after a quick Stop then Start.** The frame loop kept running after the camera stopped, so a fast restart could run two at once. Each start now gets a loop id and old loops exit.
+- **A pure rules function needed the frame size.** Shoulder angle and shoulder width are computed in pixels, because normalised x and y coordinates distort angles on a 4:3 frame. So `evaluateFrame` takes the frame size as an argument, which keeps it pure and replayable offline.
+- **Early versions were only checked by building.** A passing build does not show the rules work, so I added labelled landmark recording and an offline evaluation script. They let me measure the rules without a camera in the loop.
 
 ## Limitations and next steps
 
