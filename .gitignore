@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 
 eval/results.sample.*
+public/results.json

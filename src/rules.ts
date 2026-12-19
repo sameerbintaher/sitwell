@@ -57,6 +57,12 @@ export function averageSamples(s: Sample[]): Sample {
   return { tilt: avg("tilt"), drop: avg("drop"), width: avg("width") };
 }
 
+export type Measures = { tilt: number; drop: number; close: number };
+/** The three compared values: tilt change (deg), head drop lost (shoulder widths), width ratio. */
+export function deviations(smooth: Sample, baseline: Sample): Measures {
+  return { tilt: Math.abs(smooth.tilt - baseline.tilt), drop: baseline.drop - smooth.drop, close: smooth.width / baseline.width };
+}
+
 /** Pure: returns the new state and the statuses for this frame. landmarks null = nobody seen. */
 export function evaluateFrame(
   state: FrameState,
@@ -76,10 +82,11 @@ export function evaluateFrame(
     ? { tilt: s.tilt + a * (m.tilt - s.tilt), drop: s.drop + a * (m.drop - s.drop), width: s.width + a * (m.width - s.width) }
     : m;
 
+  const dev = deviations(smooth, baseline);
   const raw: Record<Signal, boolean> = {
-    tilt: Math.abs(smooth.tilt - baseline.tilt) > config.tiltDeg,
-    slouch: baseline.drop - smooth.drop > config.dropWidths,
-    close: smooth.width / baseline.width > config.closeRatio,
+    tilt: dev.tilt > config.tiltDeg,
+    slouch: dev.drop > config.dropWidths,
+    close: dev.close > config.closeRatio,
   };
   const since = { ...state.since };
   const statuses = { ...state.statuses };
@@ -104,6 +111,8 @@ export function startCalibration(now = performance.now()): void {
 export const isCalibrating = () => calibrating !== null;
 export const isCalibrated = () => baseline !== null;
 export const getBaseline = () => baseline;
+/** Current smoothed values vs baseline, or null before calibration / first frame. */
+export const getMeasures = (): Measures | null => (baseline && frame.smooth ? deviations(frame.smooth, baseline) : null);
 export const getStatus = (): Statuses => frame.statuses;
 
 /** Feed one frame. Pass null when no person is detected. */

@@ -1,6 +1,6 @@
 import type { Landmarks } from "./pose";
 import { CONFIG } from "./rules";
-import type { Signal, Statuses } from "./rules";
+import type { Measures, Signal, Statuses } from "./rules";
 
 // ---------- overlay drawing ----------
 const POINTS = [0, 2, 5, 7, 8, 11, 12]; // nose, eyes, ears, shoulders
@@ -84,6 +84,16 @@ export function render(mode: Mode, st: Statuses): void {
   setText($("overall"), !live ? MODE_TEXT[mode as Exclude<Mode, "live">] : bad.length ? bad.map((s) => FIX[s]).join(" · ") : "Looking good");
 }
 
+// ---------- live values next to limits ----------
+let lastMeasures: Measures | null = null;
+export function renderMeasures(m: Measures | null): void {
+  lastMeasures = m;
+  const c = CONFIG;
+  setText($("meas-slouch"), `${m ? `head drop ${m.drop.toFixed(2)} / ` : ""}limit ${c.dropWidths.toFixed(2)}`);
+  setText($("meas-tilt"), `${m ? `tilt ${m.tilt.toFixed(1)}° / ` : ""}limit ${c.tiltDeg}°`);
+  setText($("meas-close"), `${m ? `closeness ${m.close.toFixed(2)}x / ` : ""}limit ${c.closeRatio.toFixed(2)}x`);
+}
+
 // ---------- settings (localStorage) ----------
 const KEY = "posture-settings";
 const prefs = { sound: true, notify: false };
@@ -108,6 +118,7 @@ export function initSettings(say: (m: string) => void): void {
     setText($(out), CONFIG[key].toFixed(digits));
     input.addEventListener("input", () => {
       CONFIG[key] = Number(input.value);
+      renderMeasures(lastMeasures);
       setText($(out), CONFIG[key].toFixed(digits));
       save();
     });
@@ -169,15 +180,40 @@ export function maybeAlert(st: Statuses, now: number): void {
 }
 
 // ---------- session summary (memory only) ----------
-let goodSec = 0, warnSec = 0, summaryShown = 0;
+let goodSec = 0, warnSec = 0, summaryShown = 0, tlDrawn = 0;
+const secs: ("ok" | "warn")[] = []; // one entry per second of live checking
 export function addTime(dtSec: number, warning: boolean, now: number): void {
   if (warning) warnSec += dtSec; else goodSec += dtSec;
+  const i = Math.floor(goodSec + warnSec);
+  const next = warning || secs[i] === "warn" ? "warn" : "ok";
+  const changed = secs[i] !== next;
+  secs[i] = next;
+  if (changed || now - tlDrawn > 500) { tlDrawn = now; drawTimeline(); }
   if (now - summaryShown < 1000) return;
   summaryShown = now;
   setText($("sum-good"), `${(goodSec / 60).toFixed(1)} min`);
   setText($("sum-warn"), `${(warnSec / 60).toFixed(1)} min`);
   const pct = `${((goodSec / (goodSec + warnSec)) * 100).toFixed(0)}%`;
   if ($("sum-bar").style.width !== pct) $("sum-bar").style.width = pct;
+}
+
+/** The strip starts at 5 minutes wide and doubles its scale when full. */
+function drawTimeline(): void {
+  const canvas = $<HTMLCanvasElement>("timeline");
+  const ctx = canvas.getContext("2d")!;
+  const css = getComputedStyle(document.documentElement);
+  const n = secs.length;
+  let cap = 300;
+  while (cap < n) cap *= 2;
+  const w = canvas.width / cap;
+  ctx.fillStyle = css.getPropertyValue("--idle-bg");
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < n; i++) {
+    ctx.fillStyle = css.getPropertyValue(secs[i] === "warn" ? "--warn-dot" : "--ok-dot");
+    ctx.fillRect(i * w, 0, Math.ceil(w), canvas.height);
+  }
+  const left = `${Math.max((n / cap) * 100, 8)}%`;
+  if ($("tl-now").style.left !== left) $("tl-now").style.left = left;
 }
 
 // ---------- tabs ----------

@@ -3,9 +3,10 @@ import { startCamera, stopCamera, isRunning, CameraError } from "./camera";
 import { loadPose, detect, onFrame, getLastDetectMs } from "./pose";
 import { initRecorder, recorderRefresh, recorderTick, cancelRecording } from "./recorder";
 import { initBenchmark, benchFrame, cancelBenchmark } from "./benchmark";
-import { draw, makeFpsMeter, render, initSettings, initTabs, unlockAudio, maybeAlert, addTime, problems } from "./ui";
+import { draw, makeFpsMeter, render, initSettings, initTabs, unlockAudio, maybeAlert, addTime, problems, renderMeasures } from "./ui";
+import { initResults } from "./results";
 import type { Mode } from "./ui";
-import { startCalibration, isCalibrating, isCalibrated, update, getStatus } from "./rules";
+import { startCalibration, isCalibrating, isCalibrated, update, getStatus, getMeasures } from "./rules";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const video = $<HTMLVideoElement>("video");
@@ -25,6 +26,8 @@ initRecorder({ rec: $("rec-start"), dl: $("rec-download"), select: $("rec-label"
 initTabs();
 initSettings((m) => (msg.textContent = m));
 render("idle", getStatus());
+renderMeasures(null);
+void initResults($("results-root"));
 
 function setRunningUi(on: boolean) {
   document.querySelector(".stage")!.classList.toggle("on", on);
@@ -47,6 +50,7 @@ btn.addEventListener("click", async () => {
     fps.reset();
     setRunningUi(false);
     render("idle", getStatus());
+    renderMeasures(null);
     return;
   }
   btn.disabled = true;
@@ -68,6 +72,7 @@ btn.addEventListener("click", async () => {
       if (paused) {
         draw(canvas, video, null);
         render("paused", getStatus());
+        renderMeasures(null);
         return true;
       }
       const lm = detect(video, now);
@@ -76,6 +81,7 @@ btn.addEventListener("click", async () => {
       const st = update(lm, video.videoWidth, video.videoHeight, now);
       const mode: Mode = isCalibrating() ? "calibrating" : !isCalibrated() ? "needcal" : !lm ? "nobody" : "live";
       render(mode, st);
+      renderMeasures(mode === "live" ? getMeasures() : null);
       recorderTick(lm, now, video.videoWidth, video.videoHeight);
       recorderRefresh(false);
       if (mode === "live") {

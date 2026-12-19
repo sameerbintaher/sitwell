@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "node scripts/copy-results.mjs && vite",
+    "build": "node scripts/copy-results.mjs && tsc && vite build",
     "preview": "vite preview",
     "eval": "tsx eval/run.ts",
     "eval:sample": "tsx eval/run.ts --sample"

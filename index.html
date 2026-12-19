@@ -54,15 +54,16 @@
           <button role="tab" data-tab="data" aria-selected="false">Test data</button>
           <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
           <button role="tab" data-tab="bench" aria-selected="false">Benchmark</button>
+          <button role="tab" data-tab="results" aria-selected="false">Results</button>
           <button role="tab" data-tab="about" aria-selected="false">About</button>
         </div>
 
         <div class="tabpanels">
           <section data-panel="live">
             <div class="cards" aria-label="Status">
-              <div class="card" id="card-slouch" data-state="idle"><span class="name">Posture</span><span class="sub">Head &amp; neck</span><span class="val">–</span></div>
-              <div class="card" id="card-tilt" data-state="idle"><span class="name">Shoulders</span><span class="sub">Level</span><span class="val">–</span></div>
-              <div class="card" id="card-close" data-state="idle"><span class="name">Distance</span><span class="sub">From screen</span><span class="val">–</span></div>
+              <div class="card" id="card-slouch" data-state="idle"><span class="name">Posture</span><span class="sub">Head &amp; neck</span><span class="val">–</span><span class="meas" id="meas-slouch"></span></div>
+              <div class="card" id="card-tilt" data-state="idle"><span class="name">Shoulders</span><span class="sub">Level</span><span class="val">–</span><span class="meas" id="meas-tilt"></span></div>
+              <div class="card" id="card-close" data-state="idle"><span class="name">Distance</span><span class="sub">From screen</span><span class="val">–</span><span class="meas" id="meas-close"></span></div>
             </div>
             <h3>This session</h3>
             <div class="stats">
@@ -70,6 +71,9 @@
               <div><span class="k">Warnings</span><span class="v" id="sum-warn">0.0 min</span></div>
             </div>
             <div class="bar" aria-hidden="true"><i id="sum-bar"></i></div>
+            <h3 class="gap">Timeline</h3>
+            <canvas id="timeline" width="600" height="14" role="img" aria-label="Session timeline, one colour per second: green ok, amber warning"></canvas>
+            <div class="tl-labels"><span>start</span><span id="tl-now">now</span></div>
             <p class="note">A simple self-check against your own calibration. Not medical advice.</p>
           </section>
 
@@ -105,6 +109,8 @@
               <button id="bench-copy" type="button" aria-label="Copy benchmark results as Markdown">Copy results</button>
             </div>
           </section>
+
+          <section data-panel="results" hidden><div id="results-root">Loading…</div></section>
 
           <section data-panel="about" hidden>
             <h3>How it works</h3>
