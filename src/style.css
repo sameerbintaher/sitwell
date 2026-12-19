@@ -183,3 +183,4 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   .placeholder li { padding: 5px 12px 5px 8px; }
   .placeholder .tip { display: none; }
 }
+#demo video { width: 100%; border-radius: 14px; margin-bottom: 14px; background: #000; }

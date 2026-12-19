@@ -34,9 +34,9 @@ export async function initResults(root: HTMLElement): Promise<void> {
     d = await r.json();
     if (!d?.clipCounts || !d.confusion || !d.sweep) throw new Error("bad shape");
   } catch {
-    root.textContent = "No evaluation results yet.";
-    return;
+    return; // no results file: the Results tab stays hidden
   }
+  document.querySelector<HTMLElement>('[data-tab="results"]')!.hidden = false;
   const labels = ["good", "slouch", "shoulder_tilt", "too_close"];
   const nodes: Node[] = [];
 
@@ -68,4 +68,21 @@ export async function initResults(root: HTMLElement): Promise<void> {
   }
   nodes.push(Object.assign(el("p", `Generated ${d.generatedAt}.`), { className: "note" }));
   root.replaceChildren(...nodes);
+}
+
+/** Shows the demo video in the About tab only if public/demo.mp4 exists. */
+export async function initDemo(root: HTMLElement): Promise<void> {
+  try {
+    const r = await fetch("/demo.mp4", { method: "HEAD", cache: "no-store" });
+    if (!r.ok || !(r.headers.get("content-type") ?? "").startsWith("video/")) return;
+  } catch {
+    return;
+  }
+  const v = document.createElement("video");
+  v.controls = true;
+  v.preload = "metadata";
+  v.src = "/demo.mp4";
+  v.setAttribute("aria-label", "Sitwell demo video");
+  root.append(v);
+  root.hidden = false;
 }

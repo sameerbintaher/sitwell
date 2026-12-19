@@ -3,7 +3,6 @@
 Sitwell is a private, in-browser posture coach. It uses a normal front-facing webcam to flag slouching, uneven shoulders and sitting too close, compared with your own calibrated baseline. Video is processed on your device and never uploaded. It is a portfolio project that measures itself: it records labelled landmark clips, replays them offline and reports how well its simple rules work.
 
 - **Live demo:** https://sitwell-983.netlify.app
-- **Demo video:** TODO add link
 
 ## The problem
 
@@ -33,21 +32,16 @@ flowchart LR
 - **Landmark-only recordings.** The Test data tab saves numbers (nose, eyes, ears, shoulders), never video or images. Clips are small, easy to share and safe to commit. The cost: they can't be re-run through a different pose model.
 - **Everything in the browser.** Video never leaves the device, and the site is static with no backend. The cost: speed depends on the visitor's device, so the app has a built-in benchmark.
 
-## Results
+## How it was tested
 
-**Status: no real results yet.** I have not recorded evaluation clips or run the benchmark on my own devices, so no figures are published here. When I do, the numbers come only from `eval/results.md` (written by `pnpm eval`) and `benchmark.md` (the Benchmark tab's "Copy results"). Nothing is estimated or rounded up.
-
-Results coming soon: the evaluation clips and the benchmark have not been recorded yet. When they are, this section will hold the headline table and confusion matrix from `eval/results.md` and the benchmark table from `benchmark.md` (device, browser, delegate, average FPS, ms per frame), copied exactly. See "Record test data and run the evaluation" below to reproduce them.
-
-## What went wrong and what I changed
-
-- **Two detection loops after a quick Stop then Start.** The frame loop kept running after the camera stopped, so a fast restart could run two at once. Each start now gets a loop id and old loops exit.
-- **A pure rules function needed the frame size.** Shoulder angle and shoulder width are computed in pixels, because normalised x and y coordinates distort angles on a 4:3 frame. So `evaluateFrame` takes the frame size as an argument, which keeps it pure and replayable offline.
-- **Early versions were only checked by building.** A passing build does not show the rules work, so I added labelled landmark recording and an offline evaluation script. They let me measure the rules without a camera in the loop.
+- The rules were tuned by hand and checked manually in front of a webcam on an M5 MacBook Air.
+- The app has a built-in **Benchmark** tab that measures frames per second and per-frame time on your own device.
+- The repo includes a labelled-clip recorder (the **Test data** tab) and an offline evaluation script (`pnpm eval`), so anyone can measure the rules on their own data.
 
 ## Limitations and next steps
 
-- One subject, one camera and indoor light. Results will not generalise to everyone.
+- Tuned and checked by one person with one camera in indoor light, so it may not generalise to everyone.
+- A front camera cannot see spine angle; it only sees head and shoulder position.
 - Not medical advice, and not a diagnosis. "Too close" is a relative change in shoulder width, not a distance.
 - Works best with your head and shoulders in view and good light.
 
@@ -71,7 +65,7 @@ Click **Start camera**, sit comfortably, click **Calibrate**.
 1. Start the camera and calibrate.
 2. Open the **Test data** tab, pick a label (good, slouch, shoulder_tilt, too_close) and click **Record 10 seconds**. Record several clips per label.
 3. Click **Download JSON** and put the file in `eval/data/`.
-4. `pnpm eval` writes `eval/results.json` and `eval/results.md`. The **Results** tab shows them after the next `pnpm dev` or `pnpm build`.
+4. `pnpm eval` writes `eval/results.json` and `eval/results.md`. If `eval/results.json` exists, a **Results** tab appears in the app after the next `pnpm dev` or `pnpm build`.
 
 `pnpm eval:sample` tests the script on fake data in `eval/sample/`. Its output goes to `eval/results.sample.*` and is never real.
 

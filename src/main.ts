@@ -4,7 +4,7 @@ import { loadPose, detect, onFrame, getLastDetectMs } from "./pose";
 import { initRecorder, recorderRefresh, recorderTick, cancelRecording } from "./recorder";
 import { initBenchmark, benchFrame, cancelBenchmark } from "./benchmark";
 import { draw, makeFpsMeter, render, initSettings, initTabs, unlockAudio, maybeAlert, addTime, problems, renderMeasures } from "./ui";
-import { initResults } from "./results";
+import { initResults, initDemo } from "./results";
 import type { Mode } from "./ui";
 import { startCalibration, isCalibrating, isCalibrated, update, getStatus, getMeasures } from "./rules";
 
@@ -28,6 +28,7 @@ initSettings((m) => (msg.textContent = m));
 render("idle", getStatus());
 renderMeasures(null);
 void initResults($("results-root"));
+void initDemo($("demo"));
 
 function setRunningUi(on: boolean) {
   document.querySelector(".stage")!.classList.toggle("on", on);

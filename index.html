@@ -65,7 +65,7 @@
           <button role="tab" data-tab="data" aria-selected="false">Test data</button>
           <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
           <button role="tab" data-tab="bench" aria-selected="false">Benchmark</button>
-          <button role="tab" data-tab="results" aria-selected="false">Results</button>
+          <button role="tab" data-tab="results" aria-selected="false" hidden>Results</button>
           <button role="tab" data-tab="about" aria-selected="false">About</button>
         </div>
 
@@ -125,9 +125,10 @@
             </div>
           </section>
 
-          <section data-panel="results" hidden><div id="results-root">Loading…</div></section>
+          <section data-panel="results" hidden><div id="results-root"></div></section>
 
           <section data-panel="about" hidden>
+            <div id="demo" hidden></div>
             <h3>What it does</h3>
             <p class="about-p">Sitwell watches your head and shoulders through your webcam and tells you when you slouch, tilt a shoulder or lean in too close. It compares you with a position you choose, not with a fixed ideal.</p>
             <h3>How it works</h3>
