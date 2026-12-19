@@ -1,6 +1,7 @@
 import "./style.css";
 import { startCamera, stopCamera, isRunning, CameraError } from "./camera";
 import { loadPose, detect, onFrame, getLastDetectMs } from "./pose";
+import { initRecorder, recorderRefresh, recorderTick, cancelRecording } from "./recorder";
 import { initBenchmark, benchFrame, cancelBenchmark } from "./benchmark";
 import { draw, makeFpsMeter, render, initSettings, initTabs, unlockAudio, maybeAlert, addTime, problems } from "./ui";
 import type { Mode } from "./ui";
@@ -20,6 +21,7 @@ let paused = false;
 let loopId = 0;
 
 initBenchmark(benchBtn, $<HTMLButtonElement>("bench-copy"), $("bench-panel"), $("bench-table"));
+initRecorder({ rec: $("rec-start"), dl: $("rec-download"), select: $("rec-label"), list: $("rec-list"), hint: $("rec-hint") });
 initTabs();
 initSettings((m) => (msg.textContent = m));
 render("idle", getStatus());
@@ -28,7 +30,8 @@ function setRunningUi(on: boolean) {
   document.querySelector(".stage")!.classList.toggle("on", on);
   calBtn.disabled = !on;
   pauseBtn.disabled = !on;
-  if (!on) cancelBenchmark();
+  if (!on) { cancelBenchmark(); cancelRecording(); }
+  recorderRefresh(false);
   benchBtn.disabled = !on;
   btn.textContent = on ? "Stop camera" : "Start camera";
   if (!on) { paused = false; pauseBtn.textContent = "Pause"; }
@@ -73,6 +76,8 @@ btn.addEventListener("click", async () => {
       const st = update(lm, video.videoWidth, video.videoHeight, now);
       const mode: Mode = isCalibrating() ? "calibrating" : !isCalibrated() ? "needcal" : !lm ? "nobody" : "live";
       render(mode, st);
+      recorderTick(lm, now, video.videoWidth, video.videoHeight);
+      recorderRefresh(false);
       if (mode === "live") {
         addTime(dt, problems(st).length > 0, now);
         maybeAlert(st, now);
@@ -94,6 +99,7 @@ pauseBtn.addEventListener("click", () => {
   paused = !paused;
   pauseBtn.textContent = paused ? "Resume" : "Pause";
   calBtn.disabled = paused;
-  if (paused) cancelBenchmark();
+  if (paused) { cancelBenchmark(); cancelRecording(); }
+  recorderRefresh(paused);
   if (!paused) update(null, 0, 0); // reset hold timers after a pause
 });

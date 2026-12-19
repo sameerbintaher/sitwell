@@ -71,7 +71,8 @@ button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--acce
 
 /* tabs */
 .tabs { display: flex; gap: 4px; padding: 4px; background: var(--idle-bg); border-radius: 12px; }
-.tabs button { flex: 1; padding: 8px; border: 0; background: transparent; color: var(--muted); border-radius: 9px; }
+.tabs { overflow-x: auto; }
+.tabs button { flex: 1 0 auto; padding: 8px 10px; border: 0; background: transparent; color: var(--muted); border-radius: 9px; }
 .tabs button[aria-selected="true"] { background: var(--panel); color: var(--fg); box-shadow: 0 1px 4px #0002; }
 .tabpanels { flex: 1; min-height: 0; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
 [hidden] { display: none !important; }
@@ -120,3 +121,11 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
 }
 
 .about { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .92rem; }
+
+.rec-row { display: flex; gap: 8px; }
+.rec-row select { flex: 1; font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--fg); }
+.clips { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.clips li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--idle-bg); border-radius: 10px; padding: 6px 6px 6px 12px; font-size: .88rem; }
+.clips button { padding: 4px 10px; }
+#rec-download { color: var(--btn-fg); border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+#rec-start { white-space: nowrap; }

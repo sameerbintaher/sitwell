@@ -51,6 +51,7 @@
 
         <div class="tabs" role="tablist" aria-label="Panels">
           <button role="tab" data-tab="live" aria-selected="true">Live</button>
+          <button role="tab" data-tab="data" aria-selected="false">Test data</button>
           <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
           <button role="tab" data-tab="bench" aria-selected="false">Benchmark</button>
           <button role="tab" data-tab="about" aria-selected="false">About</button>
@@ -70,6 +71,18 @@
             </div>
             <div class="bar" aria-hidden="true"><i id="sum-bar"></i></div>
             <p class="note">A simple self-check against your own calibration. Not medical advice.</p>
+          </section>
+
+          <section data-panel="data" hidden>
+            <p class="note" style="margin-top:0">1. Calibrate (button under the video). 2. Pick a label. 3. Record 10 seconds while holding that posture.</p>
+            <div class="rec-row">
+              <select id="rec-label" aria-label="Clip label"></select>
+              <button id="rec-start" type="button" aria-label="Record a 10 second clip of landmark data" disabled>Record 10 seconds</button>
+            </div>
+            <p id="rec-hint" class="note"></p>
+            <ul id="rec-list" class="clips"></ul>
+            <button id="rec-download" type="button" aria-label="Download recorded clips as one JSON file" disabled>Download JSON</button>
+            <p class="note">Only landmark numbers are saved, no video.</p>
           </section>
 
           <section data-panel="settings" hidden>
