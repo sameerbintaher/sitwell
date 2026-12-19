@@ -20,7 +20,7 @@
         <span class="wordmark">Sitwell</span>
         <span class="tag">posture coach</span>
       </div>
-      <div class="privacy" title="Frames are processed on your device only">🔒 Your video stays in your browser. Nothing is uploaded.</div>
+      <div class="privacy" title="Frames are processed on your device only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your video stays in your browser. Nothing is uploaded.</div>
     </header>
 
     <main>
@@ -29,13 +29,16 @@
           <video id="video" autoplay playsinline muted></video>
           <canvas id="overlay"></canvas>
           <div id="fps"></div>
+          <div class="chip"><i></i>Live</div>
           <div class="placeholder">
-            <h2>Sit well. Work better.</h2>
+            <h2>Sit well.<br />Work better.</h2>
             <ol>
               <li><b>Start</b> the camera</li>
               <li><b>Sit comfortably</b> and calibrate</li>
               <li>Get a gentle nudge when you slip</li>
             </ol>
+            <p class="calib"><b>Calibrate:</b> sit the way you want to sit, then press Calibrate. Sitwell compares you to that position.</p>
+            <p class="tip">Keep your head and shoulders in view, with light on your face.</p>
           </div>
         </div>
         <p id="message" role="status"></p>
@@ -60,10 +63,14 @@
 
         <div class="tabpanels">
           <section data-panel="live">
+            <div class="howto">
+              <p><b>Calibrate:</b> sit the way you want to sit, then press Calibrate. Sitwell compares you to that position.</p>
+              <p>Keep your head and shoulders in view, with light on your face.</p>
+            </div>
             <div class="cards" aria-label="Status">
-              <div class="card" id="card-slouch" data-state="idle"><span class="name">Posture</span><span class="sub">Head &amp; neck</span><span class="val">–</span><span class="meas" id="meas-slouch"></span></div>
-              <div class="card" id="card-tilt" data-state="idle"><span class="name">Shoulders</span><span class="sub">Level</span><span class="val">–</span><span class="meas" id="meas-tilt"></span></div>
-              <div class="card" id="card-close" data-state="idle"><span class="name">Distance</span><span class="sub">From screen</span><span class="val">–</span><span class="meas" id="meas-close"></span></div>
+              <div class="card" id="card-slouch" data-state="idle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2.2"/><path d="M12 9.5c-3 1.3-4 4.2-3 7l1 3.5"/></svg><span class="name">Posture</span><span class="sub">Head &amp; neck</span><span class="val">–</span><span class="meas" id="meas-slouch"></span></div>
+              <div class="card" id="card-tilt" data-state="idle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l18-4"/><circle cx="3" cy="14" r="1.6"/><circle cx="21" cy="10" r="1.6"/></svg><span class="name">Shoulders</span><span class="sub">Level</span><span class="val">–</span><span class="meas" id="meas-tilt"></span></div>
+              <div class="card" id="card-close" data-state="idle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="name">Distance</span><span class="sub">From screen</span><span class="val">–</span><span class="meas" id="meas-close"></span></div>
             </div>
             <h3>This session</h3>
             <div class="stats">
@@ -113,18 +120,31 @@
           <section data-panel="results" hidden><div id="results-root">Loading…</div></section>
 
           <section data-panel="about" hidden>
+            <h3>What it does</h3>
+            <p class="about-p">Sitwell watches your head and shoulders through your webcam and tells you when you slouch, tilt a shoulder or lean in too close. It compares you with a position you choose, not with a fixed ideal.</p>
             <h3>How it works</h3>
             <ul class="about">
-              <li>Your webcam feed is analysed on your device by a small pose model (MediaPipe).</li>
-              <li>You calibrate once while sitting comfortably; that becomes your personal baseline.</li>
-              <li>Each frame is compared with it: shoulder tilt, head drop and shoulder width (closeness).</li>
-              <li>A problem must last 3 seconds before a warning, so brief movements don't nag you.</li>
+              <li><b>Camera:</b> your webcam feed is read in your browser.</li>
+              <li><b>Pose model:</b> a small model finds points on your head and shoulders.</li>
+              <li><b>Baseline:</b> your calibration is the position everything is compared with.</li>
+              <li><b>Warnings:</b> they appear only after a problem lasts 3 seconds.</li>
             </ul>
-            <p class="note">Not medical advice. Works best with your head and shoulders visible and good light.</p>
+            <h3>Privacy</h3>
+            <p class="about-p">Your video is processed in your browser. Nothing is uploaded or saved. There is no account, and the app sets no cookies; only your settings are saved, in your browser's local storage.</p>
+            <h3>Limits</h3>
+            <p class="about-p">Not medical advice. Works best with your head and shoulders visible and good light.</p>
           </section>
         </div>
       </aside>
     </main>
+    <footer class="foot">
+      <span>Built by <b>Md Obaidullah Bin Taher</b></span>
+      <a href="https://sameerbintaher.netlify.app" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://github.com/sameerbintaher" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/sameerbintaher" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sameerbintaher/sitwell" target="_blank" rel="noopener">View source</a>
+      <span class="legal">© 2026 · MIT License</span>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

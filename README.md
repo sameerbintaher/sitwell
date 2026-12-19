@@ -78,3 +78,9 @@ Click **Start camera**, sit comfortably, click **Calibrate**.
 ## Privacy
 
 Video frames are processed only in your browser. They are never uploaded, stored or logged. Only your settings are saved, locally in `localStorage`. The session summary and recorded clips stay in memory until you download them.
+
+## Author and license
+
+Built by Md Obaidullah Bin Taher: [Portfolio](https://sameerbintaher.netlify.app) · [GitHub](https://github.com/sameerbintaher) · [LinkedIn](https://linkedin.com/in/sameerbintaher) · [Source](https://github.com/sameerbintaher/sitwell).
+
+© 2026. MIT License.
