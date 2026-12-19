@@ -37,29 +37,7 @@ flowchart LR
 
 **Status: no real results yet.** I have not recorded evaluation clips or run the benchmark on my own devices, so no figures are published here. When I do, the numbers come only from `eval/results.md` (written by `pnpm eval`) and `benchmark.md` (the Benchmark tab's "Copy results"). Nothing is estimated or rounded up.
 
-**Headline** (TODO paste from `eval/results.md`)
-
-| Metric | Value |
-| --- | --- |
-| Clips (total) | TODO |
-| Clip accuracy | TODO |
-| False alarms per minute of good posture | TODO |
-| Median detection delay | TODO |
-
-**Confusion matrix** (TODO paste from `eval/results.md`; rows expected, columns predicted)
-
-| expected \ predicted | good | slouch | shoulder_tilt | too_close |
-| --- | --- | --- | --- | --- |
-| good | TODO | TODO | TODO | TODO |
-| slouch | TODO | TODO | TODO | TODO |
-| shoulder_tilt | TODO | TODO | TODO | TODO |
-| too_close | TODO | TODO | TODO | TODO |
-
-**Benchmark** (TODO paste from `benchmark.md`)
-
-| Device | Browser | Delegate | Average FPS | ms per frame |
-| --- | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO | TODO |
+Results coming soon: the evaluation clips and the benchmark have not been recorded yet. When they are, this section will hold the headline table and confusion matrix from `eval/results.md` and the benchmark table from `benchmark.md` (device, browser, delegate, average FPS, ms per frame), copied exactly. See "Record test data and run the evaluation" below to reproduce them.
 
 ## What went wrong and what I changed
 
