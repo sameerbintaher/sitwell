@@ -26,6 +26,10 @@ Open the printed URL, click **Start camera**, sit comfortably, click **Calibrate
 
 Paste benchmark results here
 
+## Evaluation
+
+Record labelled clips in the **Test data** tab, put the downloaded JSON in `eval/data/`, then run `pnpm eval`. It replays every clip through the same `evaluateFrame` logic and writes `eval/results.json` and `eval/results.md`. `pnpm eval:sample` tests the script on fake data in `eval/sample/` and never writes `results.md`.
+
 ## Privacy
 
 Video frames are processed only in your browser. They are never uploaded, stored or logged. There is no backend. Only your settings are saved, locally, in `localStorage`. The session summary stays in memory.
