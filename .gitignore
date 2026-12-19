@@ -25,3 +25,7 @@ dist-ssr
 
 eval/results.sample.*
 public/results.json
+
+.netlify
+.env*
+eval/data/*.json
